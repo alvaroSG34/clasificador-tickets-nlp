@@ -230,6 +230,8 @@ Las pruebas abarcan el procesamiento, la comparación, las particiones y la audi
 
 ## Documentación y entrega
 
+- [Pruebas del agente](docs/PRUEBAS_AGENTE.md): cinco casos con trazas, resultados y comandos para repetirlos.
+- [Guion de defensa del agente](docs/DEFENSA_AGENTE.md): demostración, patrones y preguntas para la defensa individual.
 - [Informe técnico](docs/INFORME_TECNICO.md): problema, dataset, decisiones, resultados, arquitectura y asistencia de IA.
 - [Contribuciones](CONTRIBUCIONES.md): Alvaro, AlexTiclla y juanse8202, según los autores reales de Git y sus commits/PR.
 - Diapositivas en [PDF](docs/PRESENTACION.pdf) y [HTML interactivo](docs/PRESENTACION.html), disponibles sin conexión.
@@ -244,4 +246,4 @@ La integración parte de los commits originales [backend 658ed19](https://github
 - Revisar más ejemplos por clase, especialmente Marketing, y documentar casos ambiguos.
 - Ampliar y revisar datos de clientes con procedencia clara, sin duplicar textos entre entrenamiento y evaluación.
 - Mantener una evaluación humana independiente para futuras decisiones; no volver a elegir modelos con los resultados ya conocidos de `test`.
-- Ensayar la defensa y revisar los ejemplos ambiguos del análisis de errores.
+- Repasar la defensa y revisar los ejemplos ambiguos del análisis de errores.

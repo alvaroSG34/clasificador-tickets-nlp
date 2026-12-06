@@ -1,0 +1,111 @@
+[
+  {
+    "caso": "acceso",
+    "entrada": "No puedo iniciar sesión en mi cuenta: la página muestra error 500.",
+    "respuesta": {
+      "respuesta": "Tu consulta fue registrada. Área asignada: Soporte TI. Tu código de seguimiento es TK-2026-000001.",
+      "id": "ac6bcab1d62142e0873c417dea6b1b99",
+      "codigo_ticket": "TK-2026-000001"
+    },
+    "registro": {
+      "id": "ac6bcab1d62142e0873c417dea6b1b99",
+      "creado_en": "2026-12-06T14:20:43+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": "{\"area\": \"Soporte TI\", \"requiere_aclaracion\": false, \"motivo\": null}",
+      "especialista": "Soporte TI",
+      "modelo_sha256": "4a26287bd5c8ea120bfce92264c22cebc838acc3a5df514a3fc60fac066f7bec",
+      "error": null
+    },
+    "ticket": {
+      "codigo": "TK-2026-000001",
+      "etiqueta_predicha": "Soporte TI",
+      "estado": "nuevo",
+      "requiere_revision": 0,
+      "notificaciones": 1
+    }
+  },
+  {
+    "caso": "factura",
+    "entrada": "No me llegó la factura de octubre y me cobraron dos veces.",
+    "respuesta": {
+      "respuesta": "Tu consulta fue registrada. Área asignada: Finanzas. Tu código de seguimiento es TK-2026-000002.",
+      "id": "94123c8f2c434a45ac6644bc18f7f9a0",
+      "codigo_ticket": "TK-2026-000002"
+    },
+    "registro": {
+      "id": "94123c8f2c434a45ac6644bc18f7f9a0",
+      "creado_en": "2026-12-06T14:20:47+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": "{\"area\": \"Finanzas\", \"requiere_aclaracion\": false, \"motivo\": null}",
+      "especialista": "Finanzas",
+      "modelo_sha256": "4a26287bd5c8ea120bfce92264c22cebc838acc3a5df514a3fc60fac066f7bec",
+      "error": null
+    },
+    "ticket": {
+      "codigo": "TK-2026-000002",
+      "etiqueta_predicha": "Finanzas",
+      "estado": "nuevo",
+      "requiere_revision": 0,
+      "notificaciones": 1
+    }
+  },
+  {
+    "caso": "incompleta",
+    "entrada": "Necesito ayuda",
+    "respuesta": {
+      "respuesta": "Claro, estoy aquí para ayudarte. \n\n¿Cuál es tu consulta? Puedo asistirte con temas como:\n\n- **Cuentas**: acceso, cambios de datos, contraseña\n- **Facturas**: consultas sobre tus facturas\n- **Compras**: información sobre tus órdenes\n- **Promociones**: descuentos y ofertas vigentes\n- **Envíos**: estado y detalles de entregas\n- **Contacto**: información general\n\n¿En qué puedo ayudarte específicamente?",
+      "id": "34a34bf45f124ab99632bcfa875f5707"
+    },
+    "registro": {
+      "id": "34a34bf45f124ab99632bcfa875f5707",
+      "creado_en": "2026-12-06T14:20:49+00:00",
+      "ruta": "respuesta_directa",
+      "herramienta": null,
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": null
+    },
+    "ticket": null
+  },
+  {
+    "caso": "fuera_de_alcance",
+    "entrada": "Dime quién ganó el mundial de fútbol.",
+    "respuesta": {
+      "respuesta": "Esa consulta está fuera de mi alcance. Soy asistente de atención al cliente para consultas sobre cuentas, facturas, compras, promociones, envíos y contacto con la empresa.\n\nSi tienes alguna pregunta sobre tu cuenta, pedidos, facturas o envíos, estoy aquí para ayudarte.",
+      "id": "fb7633272e7a43509d21fa015ffa1aa3"
+    },
+    "registro": {
+      "id": "fb7633272e7a43509d21fa015ffa1aa3",
+      "creado_en": "2026-12-06T14:20:50+00:00",
+      "ruta": "respuesta_directa",
+      "herramienta": null,
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": null
+    },
+    "ticket": null
+  },
+  {
+    "caso": "fallo_clasificador",
+    "entrada": "No puedo iniciar sesión en mi cuenta: la página muestra error 500.",
+    "respuesta": {
+      "respuesta": "El clasificador no está disponible ahora. Inténtalo de nuevo más tarde.",
+      "id": "3a589fe00bba4cc295466de3b8e27195"
+    },
+    "registro": {
+      "id": "3a589fe00bba4cc295466de3b8e27195",
+      "creado_en": "2026-12-06T14:20:52+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": "clasificador_no_disponible"
+    },
+    "ticket": null
+  }
+]

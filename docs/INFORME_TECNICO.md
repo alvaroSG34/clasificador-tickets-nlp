@@ -4,7 +4,37 @@
 
 El sistema asigna una solicitud escrita en español al departamento de atención inicial: Soporte TI, Finanzas, Ventas, Marketing, Atención al Cliente o Logística. Es una simulación académica para explicar NLP y clasificación de texto. El resultado orienta la atención; no diagnostica ni resuelve la incidencia.
 
-La página pública recibe el mensaje y entrega un código de seguimiento. El panel administrativo muestra los tickets, las áreas, los empleados, las notificaciones, las métricas y un laboratorio para inspeccionar el preprocesamiento. Los integrantes y sus aportes verificables se registran en [CONTRIBUCIONES.md](../CONTRIBUCIONES.md).
+La página pública ofrece un asistente que recibe la consulta y, cuando logra clasificarla, registra un ticket y entrega un código de seguimiento. El panel administrativo muestra los tickets, las áreas, los empleados, las notificaciones, las métricas y un laboratorio para inspeccionar el preprocesamiento. Los integrantes y sus aportes verificables se registran en [CONTRIBUCIONES.md](../CONTRIBUCIONES.md).
+
+## Agente de atención
+
+El caso de uso atiende consultas sobre cuentas, facturas, compras, promociones, envíos y contacto. El usuario escribe en español; si la consulta es suficientemente clara, recibe el área asignada y un código verificable en el panel. El agente no resuelve el problema ni garantiza que el área predicha sea correcta. El ticket se registra como «Cliente web», sin correo, y un operador puede corregir su área.
+
+```mermaid
+flowchart TD
+    U[Consulta del usuario] --> L[Modelo de lenguaje decide la ruta]
+    L -->|Incompleta o fuera de alcance| R[Respuesta directa sin ticket]
+    L -->|Llamada a clasificar_consulta| C[Clasificador NLP del primer parcial]
+    C -->|Información insuficiente| A[Solicitar más detalles]
+    C -->|Fallo| E[Informar indisponibilidad]
+    C -->|Área conocida| T[Registrar ticket y volver a clasificar el texto]
+    T -->|Área activa| N[Notificar al área]
+    T -->|Fallo o sin área activa| M[Cola de revisión manual]
+    N --> S[Especialista consulta su herramienta local]
+    S --> F[Mostrar orientación y código]
+    M --> F
+```
+
+Se aplican al menos dos patrones:
+
+- **Tool use:** el primer turno del modelo de lenguaje decide si solicita `clasificar_consulta`; el backend valida la solicitud y ejecuta el pipeline entrenado. Para evitar que una paráfrasis cambie la etiqueta, procesa los mensajes originales del usuario, priorizando los últimos 3.000 caracteres. El especialista también solicita una herramienta de consulta propia y recibe su resultado.
+- **Router y especialistas:** el servicio de tickets vuelve a clasificar el texto y enruta la notificación al área activa o envía el caso a revisión manual. El área asignada selecciona uno de seis especialistas, cada uno con una herramienta de consulta de datos ficticios. La orientación se guarda en el ticket y se muestra con el código. Se usa solo texto literal de la herramienta; si el modelo añade información, se muestra la guía local completa.
+
+El [diagrama de secuencia del agente](DIAGRAMA_SECUENCIA_AGENTE.md) detalla los intercambios entre el usuario, la interfaz, el modelo de lenguaje, el clasificador y el servicio de tickets.
+
+El endpoint valida la alternancia de mensajes, limita la conversación a 12 mensajes de hasta 3.000 caracteres y aplica un límite de solicitudes por IP. Hay como máximo una llamada inicial al modelo y una solicitud de su herramienta de clasificación; el servicio de tickets vuelve a ejecutar el clasificador. El especialista dispone de hasta dos llamadas al modelo y una herramienta. En SQLite se registran ruta, herramientas, resultados, huella del modelo y errores; los tickets guardan el texto y la orientación. Si falla el especialista se conserva el ticket sin orientación. El modelo puede equivocarse incluso con alta confianza; el enrutamiento requiere revisión humana.
+
+La [matriz de cinco casos](PRUEBAS_AGENTE.md) incluye entradas, resultados esperados y observados y registros exportados, con una prueba de fallo controlado. Las pruebas con el servicio real se hicieron sobre una base temporal y no prueban por sí solas la interfaz del navegador.
 
 ## Datos y procedencia
 
@@ -58,15 +88,15 @@ SID es mayormente sintético. Un F1 alto sobre ese corpus no demuestra el mismo 
 
 ## Arquitectura e interfaz
 
-1. `clasificador-tickets-nlp` prepara datos, tokeniza, compara modelos y guarda el pipeline y los informes.
-2. `clasificador-backend` carga el pipeline, valida entradas, ofrece predicción/métricas/health y persiste tickets en SQLite.
-3. `clasificador-frontend` consume la API desde React: `/soporte` para clientes y `/admin` para el panel.
+1. `src/` prepara datos, tokeniza, compara modelos y guarda el pipeline y los informes.
+2. `backend/` carga el pipeline, ejecuta el agente, ofrece predicción/métricas/health y persiste tickets en SQLite.
+3. `frontend/` consume la API desde React: `/soporte` para clientes y `/admin` para el panel.
 
-Los endpoints de predicción y métricas del panel requieren autenticación. La página pública confirma la recepción sin mostrar al cliente el área predicha. El laboratorio administrativo sí muestra clase, probabilidades y trazas. Los saludos, mensajes insuficientes y casos sin vocabulario reconocido requieren detalles o revisión manual.
+Los endpoints de predicción y métricas del panel requieren autenticación. La página pública confirma la recepción y puede mostrar el área asignada. El laboratorio administrativo también muestra probabilidades y trazas. Los saludos y mensajes insuficientes pueden requerir detalles; los tickets sin área disponible pasan a revisión manual.
 
 El clasificador de terminal también permite repetir `--model` para comparar varios pipelines, mostrar probabilidades por área y examinar el preprocesamiento de cada uno. Su comparación no reentrena ni sustituye la evaluación con etiquetas.
 
-La separación en varios repositorios fue aprobada por el docente, según la confirmación del equipo. [ARQUITECTURA.md](ARQUITECTURA.md) describe los componentes y [ENTREGA.md](ENTREGA.md) explica cómo coordinar sus versiones.
+Esta copia integra los tres componentes; el README identifica los commits de origen de backend y frontend. El historial previo de esos componentes se conserva en sus repositorios originales.
 
 ## Reproducción y evidencia
 
@@ -74,9 +104,11 @@ El [README](../README.md) contiene la instalación con Python 3.12, dependencias
 
 Durante la verificación de la mejora de terminal, la suite NLP registró **67 pruebas aprobadas, sin fallos ni omisiones**, una vez disponibles los artefactos v3. Este resultado acredita las pruebas ejecutadas en ese entorno; no sustituye el ensayo de la demostración completa desde las versiones finales. Los comandos para volver a verificar cada componente figuran en sus respectivos README.
 
+El usuario confirmó una verificación general del flujo anterior. Las herramientas especializadas se añadieron después, por lo que requieren una nueva comprobación visual en el navegador. La matriz conserva por separado los resultados de las ejecuciones registradas y sus límites.
+
 ## Asistencia de IA
 
-Se utilizó Codex como asistente para revisar el proyecto, implementar y verificar la mejora del clasificador de terminal, generar artefactos mediante los scripts existentes y preparar documentación y diapositivas. Se empleó para proponer cambios y explicar resultados; las métricas del informe proceden de ejecuciones de código y de sus artefactos, no de cifras inventadas por el asistente.
+Se utilizó Codex como asistente para revisar el proyecto, implementar y verificar el agente y su integración con tickets, generar artefactos mediante los scripts existentes y preparar documentación y diapositivas. Se empleó para proponer cambios y explicar resultados; las métricas y evidencias proceden de ejecuciones de código y de sus artefactos.
 
 Los datos creados con asistencia de IA conservan la procedencia `borrador_ia`, diferenciada de `propio_humano`. El historial de Git mantiene los autores reales de los commits; no se atribuye a un integrante el código de otro por haber integrado un PR. Cada integrante debe revisar, explicar y poder modificar el código y las decisiones que presenta. La asistencia de IA no reemplaza la revisión real del PR por otro integrante.
 

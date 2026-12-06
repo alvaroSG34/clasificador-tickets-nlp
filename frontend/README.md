@@ -2,7 +2,7 @@
 
 Interfaz React con dos partes:
 
-- **`/soporte` (pública):** el cliente escribe su nombre, un correo opcional y su consulta, y recibe «Su consulta será atendida» con un código de seguimiento. No ve el área, la probabilidad ni el resultado del modelo. El bot no conversa con el cliente.
+- **`/soporte` (pública):** el cliente conversa con el asistente. Cuando este clasifica la consulta, se registra automáticamente un ticket y se muestra su código de seguimiento.
 - **`/admin` (panel administrativo, requiere contraseña):**
   - **Dashboard:** tickets por estado y por área, cola de revisión manual y tasa de correcciones manuales.
   - **Tickets:** filtros y búsqueda. El detalle muestra la sugerencia del modelo y la bitácora. Desde ahí se asigna el ticket a un empleado del área, se reasigna el área o se cambia el estado.

@@ -48,9 +48,11 @@ El texto de la conversación se envía al proveedor configurado; usar consultas 
 
 La ruta `POST /public/agent` recibe `messages`, una lista alternada de objetos `{role, content}`
 que empieza y termina con `user`. El modelo decide responder o solicitar la herramienta
-`clasificar_consulta`. Se limita a una herramienta por turno y dos llamadas al modelo, como máximo.
-El router selecciona uno de seis especialistas mediante la etiqueta del clasificador. Cada especialista
-utiliza instrucciones propias con el mismo modelo de lenguaje. La tabla SQLite `ejecuciones_agente`
+`clasificar_consulta`. El primer turno se limita a una herramienta y una llamada al modelo. Después
+de crear el ticket, el especialista dispone como máximo de una herramienta de consulta y dos llamadas
+al modelo. El router selecciona uno de seis especialistas mediante el área asignada al ticket. El clasificador recibe los mensajes
+originales del usuario, hasta 3.000 caracteres priorizando los más recientes, sin la reformulación del LLM.
+La tabla SQLite `ejecuciones_agente`
 guarda el identificador, la ruta, la herramienta, su resultado, el especialista, la huella del modelo y
 los errores, sin el texto de la consulta. Para consultar una ejecución desde `backend`:
 
@@ -58,7 +60,14 @@ los errores, sin el texto de la consulta. Para consultar una ejecución desde `b
 ..\.venv312\Scripts\python.exe -c "import sqlite3; c=sqlite3.connect('data/tickets.db'); print(*c.execute('SELECT * FROM ejecuciones_agente ORDER BY creado_en DESC LIMIT 5'), sep='\n')"
 ```
 
-El asistente orienta; el formulario sigue creando los tickets. Para reproducir una demostración,
+Cuando el asistente clasifica una consulta, registra automáticamente un ticket a nombre de «Cliente web».
+El servicio de tickets vuelve a clasificar el texto y crea la notificación correspondiente; si falla
+esa segunda clasificación o el área está inactiva, el ticket va a revisión manual.
+Los especialistas consultan `api/recursos/especialistas.json`, con información ficticia de demostración.
+La orientación se limita al texto de esa fuente y se guarda en el ticket. La tabla
+`ejecuciones_especialista` registra herramienta, resultado y error; si falla el especialista, se
+conserva el ticket sin orientación. No se envían correos.
+Para reproducir una demostración,
 registrar por separado entradas sintéticas, resultados observados y los identificadores de ejecución.
 
 ## Endpoints
