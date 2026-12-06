@@ -1,5 +1,20 @@
 # Pruebas y evidencias del agente
 
+## Ejecución con modelo v4
+
+Se repitieron los cinco casos con Regresión Logística v4 y una base temporal. Las respuestas y trazas
+están en [EVIDENCIA_AGENTE_V4.json](EVIDENCIA_AGENTE_V4.json). El modelo tiene SHA-256
+`21ea2065de3173056d067b90e8126b997529f62f95219f10843182ef96f31746`. El fallo se simuló
+reemplazando la carga del clasificador; esta ejecución no prueba el navegador.
+
+| Caso | Resultado observado | Identificador |
+|---|---|---|
+| Acceso | Soporte TI, ticket y orientación. | `a55b2daa0d6945bfa3cd26e85c14bdd5` |
+| Factura y cobro duplicado | Finanzas, ticket y orientación. | `dacb6c2c7d78417e8febea06826d0a21` |
+| Solicitud incompleta | Pidió aclaración sin crear ticket. | `61a118bf7d8442aea3d62d3853d12d3d` |
+| Fuera de alcance | Indicó que la consulta está fuera de alcance. | `eb5496fe3b0a452d96792176e9b67f6c` |
+| Fallo del clasificador | Informó indisponibilidad sin crear ticket. | `604a217e24e445db848c07f412dad5a8` |
+
 ## Ejecución con herramientas especializadas
 
 El 6 de diciembre de 2026 se repitieron los cinco casos con el flujo de especialistas y una base temporal. Las respuestas y trazas completas están en [EVIDENCIA_AGENTE_ESPECIALISTAS.json](EVIDENCIA_AGENTE_ESPECIALISTAS.json). La primera prueba usa el proveedor de lenguaje y el clasificador real; el caso de fallo sustituye la carga del clasificador por una excepción controlada.

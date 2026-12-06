@@ -62,7 +62,7 @@ El pipeline completo se serializa con joblib. El backend importa el código NLP 
 | Stop words | Lista española de spaCy, conservando negaciones como `no`, `nunca` y `sin`. |
 | Reducción de palabras | Comparación de stemming Snowball y lematización con `es_core_news_sm` 3.8.0. |
 | N-gramas | Comparación de unigramas y unigramas + bigramas. |
-| TF-IDF | Ajuste dentro de cada fold; configuración elegida con `min_df=1`, `max_df=1.0` y 9.092 términos de vocabulario. |
+| TF-IDF | Ajuste dentro de cada fold; el finalista de Regresión Logística usa `min_df=1`, `max_df=1.0` y 7.981 términos. |
 
 Ejemplo con «No puedo aplicar el cupón de descuento 😊»: la normalización produce `no puedo aplicar el cupón de descuento`; tras retirar stop words quedan `no`, `aplicar`, `cupón`, `descuento`. Stemming produce raíces como `aplic` y `descuent`; la lematización conserva `aplicar` y `descuento`.
 
@@ -76,13 +76,13 @@ Se compararon 120 configuraciones de Naive Bayes multinomial, Regresión Logíst
 | Regresión Logística, stemming, unigramas, `C=30`, `balanced` | 0,9715 | 0,9735 | 0,9597 |
 | KNN coseno, stemming, unigramas, `k=5`, `distance` | 0,9335 | 0,8676 | 0,9101 |
 
-Se eligió Naive Bayes por la regla fijada de una desviación estándar: entre configuraciones próximas a la mejor media se prioriza la sencillez. La diferencia con LR en CV es aproximadamente 0,0027, menor que la desviación de la mejor configuración, aproximadamente 0,0033. Este criterio de selección no constituye una prueba de equivalencia estadística. La elección se mantiene después de evaluar `test`; no se vuelve a ajustar usando esos resultados.
+Inicialmente se eligió Naive Bayes por la regla fijada de una desviación estándar: entre configuraciones próximas a la mejor media se prioriza la sencillez. Posteriormente se promovió el finalista de Regresión Logística a la versión v4, por sus resultados y menor costo de inferencia. La diferencia en CV es aproximadamente 0,0027, menor que la desviación de la mejor configuración, aproximadamente 0,0033; esto no demuestra superioridad estadística. La decisión se tomó después de conocer los resultados de `test`, por lo que estos ya no son una evaluación independiente de la elección. La justificación está en [Decisión de Regresión Logística](DECISION_REGRESION_LOGISTICA.md).
 
 Las métricas por clase, matrices de confusión, variantes y costos están en [COMPARACION_MODELOS.md](COMPARACION_MODELOS.md). Su sección de interpretación explica la elección para la defensa. Los resultados v3 locales se respaldan con `report.json` y `test_report.json`, cuyas huellas vinculan datos y modelos.
 
 ## Análisis de errores y límites
 
-El modelo v3 comete 10 errores de 194 mensajes de validación y 8 de 24 del conjunto simulado. El vocabulario no visto, los errores ortográficos y la ambigüedad entre áreas dificultan la clasificación. El análisis automático propone causas heurísticas; su revisión humana debe distinguir una explicación plausible de una causa demostrada. [ANALISIS_ERRORES.md](ANALISIS_ERRORES.md) conserva el análisis de la versión v2 como antecedente, no como informe del modelo v3.
+El Naive Bayes de v3 cometió 10 errores en 194 mensajes de validación y 8 de 24 en el conjunto simulado; esas cifras no corresponden al modelo v4 desplegado. El vocabulario no visto, los errores ortográficos y la ambigüedad entre áreas dificultan la clasificación. [ANALISIS_ERRORES.md](ANALISIS_ERRORES.md) conserva el análisis de la versión v2 como antecedente.
 
 SID es mayormente sintético. Un F1 alto sobre ese corpus no demuestra el mismo rendimiento con clientes reales. Las probabilidades no están calibradas y los mensajes con varias incidencias exceden la clasificación de una sola etiqueta. Un umbral arbitrario no garantiza detectar todos los errores; algunos errores pueden tener alta probabilidad.
 

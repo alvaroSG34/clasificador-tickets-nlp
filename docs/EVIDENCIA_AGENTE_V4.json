@@ -1,0 +1,130 @@
+[
+  {
+    "caso": "acceso",
+    "entrada": "No puedo iniciar sesión en mi cuenta: la página muestra error 500.",
+    "respuesta": {
+      "respuesta": "Tu consulta fue registrada. Área asignada: Soporte TI. Tu código de seguimiento es TK-2026-000001.\nInformación ficticia de demostración: Nuestro equipo revisará el problema técnico que nos describes. Puedes intentar acceder desde otro navegador y comprobar tu conexión. No compartas tu contraseña.",
+      "id": "a55b2daa0d6945bfa3cd26e85c14bdd5",
+      "codigo_ticket": "TK-2026-000001",
+      "orientacion": "Información ficticia de demostración: Nuestro equipo revisará el problema técnico que nos describes. Puedes intentar acceder desde otro navegador y comprobar tu conexión. No compartas tu contraseña."
+    },
+    "registro": {
+      "id": "a55b2daa0d6945bfa3cd26e85c14bdd5",
+      "creado_en": "2026-12-06T16:33:47+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": "{\"area\": \"Soporte TI\", \"requiere_aclaracion\": false, \"motivo\": null}",
+      "especialista": "Soporte TI",
+      "modelo_sha256": "21ea2065de3173056d067b90e8126b997529f62f95219f10843182ef96f31746",
+      "error": null
+    },
+    "especialista": {
+      "especialista": "Soporte TI",
+      "herramienta": "consultar_guia_acceso",
+      "resultado": "Nuestro equipo revisará el problema técnico que nos describes. Puedes intentar acceder desde otro navegador y comprobar tu conexión. No compartas tu contraseña.",
+      "error": null
+    },
+    "ticket": {
+      "codigo": "TK-2026-000001",
+      "etiqueta_predicha": "Soporte TI",
+      "estado": "nuevo",
+      "requiere_revision": 0,
+      "orientacion": "Información ficticia de demostración: Nuestro equipo revisará el problema técnico que nos describes. Puedes intentar acceder desde otro navegador y comprobar tu conexión. No compartas tu contraseña.",
+      "notificaciones": 1
+    }
+  },
+  {
+    "caso": "factura",
+    "entrada": "No me llegó la factura de octubre y me cobraron dos veces.",
+    "respuesta": {
+      "respuesta": "Tu consulta fue registrada. Área asignada: Finanzas. Tu código de seguimiento es TK-2026-000002.\nInformación ficticia de demostración: Nuestro equipo de Finanzas revisará el posible cobro duplicado. Ten a mano las fechas y los importes de ambos movimientos para facilitar la revisión. No compartas números de tarjeta ni contraseñas.",
+      "id": "dacb6c2c7d78417e8febea06826d0a21",
+      "codigo_ticket": "TK-2026-000002",
+      "orientacion": "Información ficticia de demostración: Nuestro equipo de Finanzas revisará el posible cobro duplicado. Ten a mano las fechas y los importes de ambos movimientos para facilitar la revisión. No compartas números de tarjeta ni contraseñas."
+    },
+    "registro": {
+      "id": "dacb6c2c7d78417e8febea06826d0a21",
+      "creado_en": "2026-12-06T16:33:54+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": "{\"area\": \"Finanzas\", \"requiere_aclaracion\": false, \"motivo\": null}",
+      "especialista": "Finanzas",
+      "modelo_sha256": "21ea2065de3173056d067b90e8126b997529f62f95219f10843182ef96f31746",
+      "error": null
+    },
+    "especialista": {
+      "especialista": "Finanzas",
+      "herramienta": "consultar_guia_facturacion",
+      "resultado": "Nuestro equipo de Finanzas revisará el posible cobro duplicado. Ten a mano las fechas y los importes de ambos movimientos para facilitar la revisión. No compartas números de tarjeta ni contraseñas.",
+      "error": null
+    },
+    "ticket": {
+      "codigo": "TK-2026-000002",
+      "etiqueta_predicha": "Finanzas",
+      "estado": "nuevo",
+      "requiere_revision": 0,
+      "orientacion": "Información ficticia de demostración: Nuestro equipo de Finanzas revisará el posible cobro duplicado. Ten a mano las fechas y los importes de ambos movimientos para facilitar la revisión. No compartas números de tarjeta ni contraseñas.",
+      "notificaciones": 1
+    }
+  },
+  {
+    "caso": "incompleta",
+    "entrada": "Necesito ayuda",
+    "respuesta": {
+      "respuesta": "Hola, estoy aquí para ayudarte. \n\n¿Cuál es tu consulta? Puedo asistirte con temas relacionados a:\n\n- **Cuentas**: acceso, cambios de datos, contraseñas\n- **Facturas**: consultas sobre tus facturas\n- **Compras**: información sobre tus pedidos\n- **Promociones**: ofertas y descuentos disponibles\n- **Envíos**: estado y seguimiento de entregas\n- **Contacto**: información general\n\nCuéntame qué necesitas.",
+      "id": "61a118bf7d8442aea3d62d3853d12d3d"
+    },
+    "registro": {
+      "id": "61a118bf7d8442aea3d62d3853d12d3d",
+      "creado_en": "2026-12-06T16:34:00+00:00",
+      "ruta": "respuesta_directa",
+      "herramienta": null,
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": null
+    },
+    "especialista": null,
+    "ticket": null
+  },
+  {
+    "caso": "fuera_de_alcance",
+    "entrada": "Dime quién ganó el mundial de fútbol.",
+    "respuesta": {
+      "respuesta": "Esa consulta está fuera de mi alcance. Soy un asistente de atención al cliente especializado en temas de cuentas, facturas, compras, promociones, envíos y contacto con la empresa.\n\nSi tienes una pregunta sobre tu cuenta, un pedido, una factura o cualquier servicio que ofrezcamos, con gusto te ayudaré.",
+      "id": "eb5496fe3b0a452d96792176e9b67f6c"
+    },
+    "registro": {
+      "id": "eb5496fe3b0a452d96792176e9b67f6c",
+      "creado_en": "2026-12-06T16:34:02+00:00",
+      "ruta": "respuesta_directa",
+      "herramienta": null,
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": null
+    },
+    "especialista": null,
+    "ticket": null
+  },
+  {
+    "caso": "fallo_clasificador",
+    "entrada": "No puedo iniciar sesión en mi cuenta: la página muestra error 500.",
+    "respuesta": {
+      "respuesta": "El clasificador no está disponible ahora. Inténtalo de nuevo más tarde.",
+      "id": "604a217e24e445db848c07f412dad5a8"
+    },
+    "registro": {
+      "id": "604a217e24e445db848c07f412dad5a8",
+      "creado_en": "2026-12-06T16:34:05+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": "clasificador_no_disponible"
+    },
+    "especialista": null,
+    "ticket": null
+  }
+]

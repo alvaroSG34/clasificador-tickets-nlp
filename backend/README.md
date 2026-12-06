@@ -10,7 +10,7 @@ El backend, el frontend y el proyecto NLP están integrados en este repositorio.
 
 ## Preparación
 
-Usar el entorno `../.venv312` del proyecto NLP (Python 3.12, dependencias y modelo `es_core_news_sm`; ver el README principal). El modelo por defecto es `../artifacts/comparison_customers_v3/`, generado con la comparación de tres modelos (`src.models.compare`, `src.data.dataset_stats` y `src.models.evaluate_test`). Instalar también las dependencias del backend con `../.venv312/bin/python -m pip install -r requirements.txt` (en Windows: `..\.venv312\Scripts\python.exe -m pip install -r requirements.txt`).
+Usar el entorno `../.venv312` del proyecto NLP (Python 3.12, dependencias y modelo `es_core_news_sm`; ver el README principal). El modelo por defecto es `../artifacts/comparison_customers_v4_lr/`, que contiene el finalista de Regresión Logística y sus informes. Los artefactos son locales y deben obtenerse o generarse por separado. Instalar también las dependencias del backend con `../.venv312/bin/python -m pip install -r requirements.txt` (en Windows: `..\.venv312\Scripts\python.exe -m pip install -r requirements.txt`).
 
 Desde esta carpeta:
 
@@ -32,7 +32,7 @@ $env:SECRET_KEY = 'una-clave-larga'
 |---|---|
 | `ADMIN_PASSWORD` | Contraseña del panel. Sin ella, `/admin/login` responde 503. |
 | `SECRET_KEY` | Firma de tokens. Si falta, se genera una al iniciar y las sesiones se pierden al reiniciar. |
-| `MODEL_DIR` | Directorio del modelo, relativo al proyecto NLP. Por defecto `artifacts/comparison_customers_v3`. Para usar el anterior: `artifacts/comparison_customers`. |
+| `MODEL_DIR` | Directorio del modelo, relativo al proyecto NLP. Por defecto `artifacts/comparison_customers_v4_lr`. Para volver a v3: `artifacts/comparison_customers_v3`. |
 | `DB_PATH` | Base SQLite. Por defecto `data/tickets.db` (no versionada). Se crea con seis áreas y empleados ficticios. |
 | `UMBRAL_REVISION` | Opcional, entre 0 y 1: los tickets con menor confianza van a revisión manual. Es provisional porque las probabilidades no están calibradas. |
 
@@ -110,4 +110,4 @@ PYTHONPATH=.. ../.venv312/bin/python -m pytest -q
 
 En PowerShell: `$env:PYTHONPATH = '..'; ..\.venv312\Scripts\python.exe -m pytest -q`.
 
-Cada prueba usa una base SQLite temporal. Las pruebas de métricas requieren los artefactos v3 locales del proyecto NLP. Las respuestas de métricas nunca incluyen textos de mensajes de evaluación.
+Cada prueba usa una base SQLite temporal. Las pruebas de métricas requieren el modelo y sus informes locales. Las respuestas de métricas nunca incluyen textos de mensajes de evaluación.

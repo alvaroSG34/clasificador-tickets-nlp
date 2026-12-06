@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import tempfile
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
@@ -36,7 +37,7 @@ def main() -> None:
                     response = reply([{'role': 'user', 'content': message}])
             else:
                 response = reply([{'role': 'user', 'content': message}])
-            with connect() as conn:
+            with closing(connect()) as conn:
                 trace = dict(conn.execute('SELECT * FROM ejecuciones_agente WHERE id=?', (response['id'],)).fetchone())
                 specialist_row = conn.execute('SELECT especialista, herramienta, resultado, error '
                                               'FROM ejecuciones_especialista WHERE ejecucion_id=?',

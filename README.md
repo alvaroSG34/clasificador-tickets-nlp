@@ -191,7 +191,7 @@ Genera `error_analysis.json`, `error_analysis.md` y `error_review.csv` (para ano
 
 ## Evaluación y resultados actuales
 
-**Comparación de tres modelos (v3, `artifacts/comparison_customers_v3/`, modelo que usa el backend).** La regla de una desviación estándar elige **Naive Bayes con lematización, unigramas y `alpha=0,1`**:
+**Comparación de tres modelos (v3, `artifacts/comparison_customers_v3/`).** La regla de una desviación estándar eligió **Naive Bayes con lematización, unigramas y `alpha=0,1`**:
 
 - **Naive Bayes:** F1 macro CV 0,9689 ± 0,0033; validación SID 0,9572.
 - **Regresión Logística** (stemming, `C=30`, `balanced`): obtiene la mejor media, 0,9715. La diferencia con NB es menor que una desviación estándar.
@@ -200,6 +200,8 @@ Genera `error_analysis.json`, `error_analysis.md` y `error_review.csv` (para ano
 En la evaluación única en `test`, posterior a la selección, el F1 macro fue: NB 0,9586, LR 0,9597 y KNN 0,9101. La justificación completa, con tablas por clase y matrices de confusión, está en [Comparación de modelos](docs/COMPARACION_MODELOS.md).
 
 Las cifras de los párrafos siguientes corresponden al modelo anterior (`comparison_customers`, NB `alpha=0,5`). Ese modelo sigue disponible con `MODEL_DIR=artifacts/comparison_customers` en el backend.
+
+El backend usa ahora por defecto `artifacts/comparison_customers_v4_lr/`: el finalista de Regresión Logística con stemming, unigramas, `C=30` y `class_weight=balanced`, promovido desde v3. La decisión se tomó después de conocer los resultados de test, que por ello no constituyen una evaluación independiente de esa elección. Ver [decisión de Regresión Logística](docs/DECISION_REGRESION_LOGISTICA.md). Los artefactos no están incluidos en Git y deben obtenerse por separado.
 
 Como pruebas adicionales, el modelo acertó **18 de 24** mensajes simulados con IA y **18 de 30** mensajes escritos por personas desde la perspectiva de clientes. El F1 macro de la evaluación humana fue **0,5952**; hay solo entre tres y siete mensajes por área. Estos conjuntos y la validación SID son distintos, de modo que sus cifras no deben compararse directamente como si midieran la misma población.
 
