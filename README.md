@@ -134,7 +134,7 @@ También se realizó una prueba manual con `artifacts/comparison_customers/pipel
 
 | Mensaje o situación | Acción |
 |---|---|
-| `ModuleNotFoundError: No module named 'src'` | Ejecutar desde `clasificador-tickets-nlp`, no desde el backend. Si estás en `clasificador-backend`, usar `cd ..\clasificador-tickets-nlp`. |
+| `ModuleNotFoundError: No module named 'src'` | Ejecutar los comandos NLP desde la raíz del proyecto. Para el backend, configurar `PYTHONPATH=..` desde `backend`, como indica su README. |
 | Se ejecuta `C:\Python314\python.exe` u otro Python global | Usar explícitamente `.\.venv312\Scripts\python.exe` (Python 3.12). |
 | No se encontró el modelo | Comprobar la ruta con `Test-Path` y generar u obtener el `.joblib` correspondiente. No basta con descargar el código del repositorio. |
 | Se requiere un pipeline entrenado | Elegir un artefacto con los pasos `tfidf` y `classifier`, tokenizador con trazas y clasificador con `predict_proba`. |
@@ -235,7 +235,9 @@ Las pruebas abarcan el procesamiento, la comparación, las particiones y la audi
 - Diapositivas en [PDF](docs/PRESENTACION.pdf) y [HTML interactivo](docs/PRESENTACION.html), disponibles sin conexión.
 - [Cierre de entrega](docs/ENTREGA.md): revisión del PR documental y publicación coordinada de `entrega-final` después de integrarlo en `main`.
 
-El docente aprobó usar varios repositorios, según la confirmación del equipo. Los componentes actuales son NLP, backend y frontend, alojados por separado en `topicos-proyecto`.
+El proyecto reúne NLP, API y frontend en este repositorio: `src/`, `backend/` y `frontend/`. Los repositorios originales de backend y frontend conservan el historial previo de autoría. Para instalar y ejecutar la API y la interfaz, consultar [backend/README.md](backend/README.md) y [frontend/README.md](frontend/README.md). [Cierre de entrega](docs/ENTREGA.md) describe la entrega anterior distribuida entre repositorios.
+
+La integración parte de los commits originales [backend 658ed19](https://github.com/topicos-proyecto/clasificador-backend/commit/658ed19758374fdd4e5978aee73ddf64e4937b5d) y [frontend 0bf7a6e](https://github.com/topicos-proyecto/clasificador-frontend/commit/0bf7a6eb6f65e3cc639b04ca5e832e4168ba4abf). El historial anterior sigue en esos repositorios; esta copia no lo incorpora al historial Git del proyecto NLP.
 
 ## Mejoras futuras
 

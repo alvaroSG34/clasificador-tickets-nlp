@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Clasificador académico (en español) de solicitudes de **clientes** hacia seis áreas: Soporte TI, Finanzas, Ventas, Marketing, Atención al Cliente, Logística. Este repo es la parte de datos, NLP y modelos; la documentación y los mensajes del proyecto están en español, y conviene mantenerlo así. El [README.md](README.md) tiene el detalle de datos, resultados y pendientes; `docs/` tiene alcance, requisitos y arquitectura.
 
-Los repos hermanos `../clasificador-backend` (FastAPI) y `../clasificador-frontend` (Vite/React) consumen este código: el backend **importa `src/nlp` y carga por defecto `artifacts/comparison_customers_v3/pipeline.joblib`** de aquí, configurable con `MODEL_DIR`. Regla central: el pipeline serializado (normalización + TF-IDF + clasificador) es la única fuente de la lógica NLP; nunca duplicarla en el backend. Cambiar `src/nlp/preprocessing.py` o el formato del artefacto afecta a ambos repos.
+Las carpetas `backend` (FastAPI) y `frontend` (Vite/React) consumen este código: el backend **importa `src/nlp` y carga por defecto `artifacts/comparison_customers_v3/pipeline.joblib`** de aquí, configurable con `MODEL_DIR`. Regla central: el pipeline serializado (normalización + TF-IDF + clasificador) es la única fuente de la lógica NLP; nunca duplicarla en el backend. Cambiar `src/nlp/preprocessing.py` o el formato del artefacto afecta a ambos componentes.
 
 ## Comandos
 
