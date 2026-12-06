@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 
 from api.model import classify, current_model
 from api.db import connect, now
-from api.services.routing import create_ticket
+from api.services.routing import Prediction, create_ticket
 from api.services.specialists import lookup_content, specialist_config, tool_schema
 
 log = logging.getLogger('uvicorn.error')
@@ -98,6 +98,7 @@ def _reply(messages: list[dict], trace: dict) -> str:
                 return 'No pude identificar un área de atención válida. Inténtalo de nuevo más tarde.'
             trace['especialista'] = area
             trace['borrador_ticket'] = text.strip()
+            trace['prediccion_ticket'] = Prediction(result=result, model_sha=sha)
             return ''
         else:
             trace['ruta'] = 'respuesta_directa'
@@ -127,7 +128,7 @@ def run_specialist(area: str, text: str, trace: dict) -> str:
             or set(args) != {'consulta'} or not isinstance(args['consulta'], str)
             or not args['consulta'].strip() or len(args['consulta']) > 3000 or not uses[0].get('id')):
         raise ValueError('Solicitud de herramienta especializada inválida.')
-    content = lookup_content(item, text)
+    content = lookup_content(item)
     trace['herramienta'] = item['herramienta']
     trace['resultado'] = content
     result = {'type': 'tool_result', 'tool_use_id': uses[0]['id'], 'content': content}
@@ -147,6 +148,7 @@ def reply(messages: list[dict]) -> dict:
     trace = {'id': uuid.uuid4().hex, 'ruta': None, 'herramientas': [], 'especialista': None, 'error': None}
     answer = _reply(messages, trace)
     draft = trace.pop('borrador_ticket', None)
+    prediction = trace.pop('prediccion_ticket', None)
     tool = trace['herramientas'][0] if trace['herramientas'] else {}
     try:
         conn = connect()
@@ -167,7 +169,7 @@ def reply(messages: list[dict]) -> dict:
         try:
             conn = connect()
             try:
-                ticket = create_ticket(conn, 'Cliente web', None, draft)
+                ticket = create_ticket(conn, 'Cliente web', None, draft, prediction=prediction)
             finally:
                 conn.close()
         except Exception:

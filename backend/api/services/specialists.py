@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import unicodedata
 from pathlib import Path
 
 CATALOG = Path(__file__).resolve().parents[1] / 'recursos' / 'especialistas.json'
@@ -22,14 +21,6 @@ def tool_schema(item: dict) -> dict:
                              'required': ['consulta'], 'additionalProperties': False}}
 
 
-def lookup_content(item: dict, message: str) -> str:
-    """Selecciona una guía por los términos originales del cliente."""
-    def normalized(value: str) -> str:
-        return ''.join(c for c in unicodedata.normalize('NFKD', value.casefold())
-                       if not unicodedata.combining(c))
-
-    text = normalized(message)
-    for variant in item.get('variantes', []):
-        if any(normalized(term) in text for term in variant['palabras']):
-            return variant['contenido']
+def lookup_content(item: dict) -> str:
+    """Devuelve la guía general del área."""
     return item['contenido']

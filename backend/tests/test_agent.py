@@ -13,7 +13,7 @@ def agent_db(tmp_path, monkeypatch):
     init_db()
 
 
-def fake_ticket(conn, name, email, message, area='Soporte TI'):
+def fake_ticket(conn, name, email, message, area='Soporte TI', prediction=None):
     area_id = conn.execute('SELECT id FROM areas WHERE nombre=?', (area,)).fetchone()['id']
     ticket_id = conn.execute("INSERT INTO tickets (codigo, cliente_nombre, mensaje, estado, creado_en, actualizado_en, area_id) VALUES ('TK-PRUEBA', ?, ?, 'nuevo', 'now', 'now', ?)", (name, message, area_id)).lastrowid
     conn.commit()
@@ -59,7 +59,7 @@ def test_routes_to_specialist(area):
     tool = {'type': 'tool_use', 'id': 't1', 'name': 'clasificar_consulta', 'input': {'texto': 'consulta sintética'}}
     result = {'label': area, 'requires_clarification': False, 'reason': None}
     with patch('api.services.agent.call_llm', side_effect=[{'content': [tool]}, {'content': [{'type': 'text', 'text': 'Orientación'}]}]) as llm, \
-         patch('api.services.agent.create_ticket', side_effect=lambda conn, name, email, text: fake_ticket(conn, name, email, text, area)), \
+         patch('api.services.agent.create_ticket', side_effect=lambda conn, name, email, text, prediction=None: fake_ticket(conn, name, email, text, area, prediction)), \
          patch('api.services.agent.current_model', return_value=(object(), 'sha')), \
          patch('api.services.agent.classify', return_value=result):
         response = reply([{'role': 'user', 'content': 'consulta sintética'}])
@@ -88,16 +88,14 @@ def test_specialist_discards_invented_information():
     invented = 'Finanzas devolverá el dinero en cinco días.'
     with patch('api.services.agent.call_llm', side_effect=[{'content': [use]}, {'content': [{'type': 'text', 'text': invented}]}]):
         result = run_specialist('Finanzas', 'factura', {})
-    assert invented not in result and lookup_content(item, 'factura') in result
+    assert invented not in result and lookup_content(item) in result
 
 
-def test_finance_guidance_matches_customer_problem():
-    item = specialist_config('Finanzas')
-    duplicated = lookup_content(item, 'Me cobraron dos veces la factura')
-    refund = lookup_content(item, 'Quiero una devolución')
-    assert 'cobro duplicado' in duplicated
-    assert 'solicitud de reembolso' in refund
-    assert duplicated != refund
+@pytest.mark.parametrize('area', list(SPECIALISTS))
+def test_specialist_uses_general_guidance(area):
+    item = specialist_config(area)
+    assert 'variantes' not in item
+    assert lookup_content(item) == item['contenido']
 
 
 def test_specialist_rejects_other_areas_tool():

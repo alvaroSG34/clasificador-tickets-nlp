@@ -1,5 +1,23 @@
 # Pruebas y evidencias del agente
 
+## Ejecución con predicción única
+
+Se repitieron los cinco casos con el modelo v4 y las políticas generales actuales en una base temporal.
+Las respuestas y trazas se conservaron en [EVIDENCIA_AGENTE_PREDICCION_UNICA.json](EVIDENCIA_AGENTE_PREDICCION_UNICA.json).
+El fallo del clasificador se provocó mediante una excepción controlada. Esta ejecución prueba el
+servicio del agente y no sustituye una prueba del navegador.
+
+| Caso | Resultado esperado y observado | Identificador |
+|---|---|---|
+| Consulta de acceso | Ticket y especialista de Soporte TI. | `edb65272d2074986baf1828368f49161` |
+| Factura y cobro duplicado | Ticket y especialista de Finanzas. | `535fd6c46a5a423ea9fc5df02c957bda` |
+| Solicitud incompleta | Pide detalles sin crear ticket. | `ba2eee7a19f0401d857239f0a8cb1b5e` |
+| Fuera de alcance | Informa que no puede atenderla. | `e22f6f8fbcbc461f95c9efdfbe4ee789` |
+| Fallo del clasificador | Informa indisponibilidad sin crear ticket. | `ade8c31f96004f3face88e562dc51745` |
+
+Las ejecuciones siguientes son históricas y anteriores a la reutilización de la predicción y a la
+actualización de las políticas generales de los especialistas.
+
 ## Ejecución con modelo v4
 
 Se repitieron los cinco casos con Regresión Logística v4 y una base temporal. Las respuestas y trazas

@@ -1,13 +1,10 @@
-"""Flujo de un ticket: clasificar → decidir área → notificar al área completa → gestionar estados.
-
-El bot no conversa con el cliente: solo clasifica y notifica. Al cliente se le responde siempre
-con la misma confirmación, sin revelar el área ni el resultado del modelo.
-"""
+"""Flujo de un ticket: reutilizar o ejecutar clasificación, asignar área y notificar."""
 from __future__ import annotations
 
 import json
 import logging
 import sqlite3
+from dataclasses import dataclass
 
 from api.config import settings
 from api.db import log_event, now
@@ -53,7 +50,14 @@ def notify_external(ticket: dict, area: dict) -> None:
     """Punto de extensión para correo o webhook. No se implementa: ALCANCE.md excluye integraciones reales."""
 
 
-def create_ticket(conn: sqlite3.Connection, name: str, email: str | None, message: str) -> dict:
+@dataclass(frozen=True)
+class Prediction:
+    result: dict
+    model_sha: str
+
+
+def create_ticket(conn: sqlite3.Connection, name: str, email: str | None, message: str,
+                  prediction: Prediction | None = None) -> dict:
     stamp = now()
     ticket_id = conn.execute(
         'INSERT INTO tickets (cliente_nombre, cliente_email, mensaje, estado, creado_en, actualizado_en) '
@@ -64,8 +68,11 @@ def create_ticket(conn: sqlite3.Connection, name: str, email: str | None, messag
 
     label, confidence, probabilities, model_sha, reason = None, None, {}, None, None
     try:
-        model, model_sha = current_model()
-        result = classify(model, message)
+        if prediction is None:
+            model, model_sha = current_model()
+            result = classify(model, message)
+        else:
+            result, model_sha = prediction.result, prediction.model_sha
         if result['requires_clarification']:
             reason = result['reason']
         else:

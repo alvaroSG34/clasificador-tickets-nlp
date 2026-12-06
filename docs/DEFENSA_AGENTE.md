@@ -10,7 +10,7 @@ El límite de dos minutos incluye las preguntas del docente. Este guion deja apr
 Posibles preguntas:
 
 - **¿El agente inventa la clasificación?** No: el backend ejecuta el pipeline NLP entrenado y usa su resultado para seleccionar el área. El texto clasificado procede de los mensajes originales del usuario.
-- **¿Cuándo se crea el ticket?** Después de obtener una clasificación válida; si al registrarlo falla la segunda clasificación o no hay un área activa, el ticket pasa a revisión manual.
+- **¿Cuándo se crea el ticket?** Después de obtener una clasificación válida, que se reutiliza al registrarlo. Si el área está inactiva o no supera el umbral configurado, el ticket pasa a revisión manual.
 - **¿Qué ocurre si falla la primera clasificación?** Se informa que el clasificador no está disponible y no se crea el ticket.
 - **¿Dónde están las evidencias?** En [PRUEBAS_AGENTE.md](PRUEBAS_AGENTE.md) y [EVIDENCIA_AGENTE_ESPECIALISTAS.json](EVIDENCIA_AGENTE_ESPECIALISTAS.json); la ejecución registrada usó una base temporal, separada de la demostración del panel.
 - **¿Se usó IA durante el desarrollo?** Sí; el uso de Codex se declara en el [informe técnico](INFORME_TECNICO.md#asistencia-de-ia).

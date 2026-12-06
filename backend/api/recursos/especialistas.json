@@ -1,40 +1,26 @@
 {
   "Soporte TI": {
     "herramienta": "consultar_guia_acceso",
-    "contenido": "Nuestro equipo revisará el problema técnico que nos describes. Puedes intentar acceder desde otro navegador y comprobar tu conexión. No compartas tu contraseña.",
-    "variantes": [
-      {"palabras": ["contraseña", "clave", "password"], "contenido": "Nuestro equipo revisará tu problema de acceso. Si olvidaste tu contraseña, utiliza la opción de recuperación de la plataforma. No compartas tu contraseña con nadie."}
-    ]
+    "contenido": "El equipo de Soporte TI atiende problemas de acceso y funcionamiento de la plataforma. Si olvidaste tu contraseña, utiliza la opción de recuperación de la plataforma. Para reportar un error, indica el mensaje que aparece y el momento aproximado en que ocurrió. Puedes probar desde otro navegador y comprobar tu conexión. Nunca compartas tu contraseña."
   },
   "Finanzas": {
     "herramienta": "consultar_guia_facturacion",
-    "contenido": "Nuestro equipo de Finanzas revisará tu consulta. Ten a mano la fecha y el importe relacionados con el movimiento para facilitar la revisión. No envíes números de tarjeta.",
-    "variantes": [
-      {"palabras": ["dos veces", "doble", "duplicado", "duplicaron"], "contenido": "Nuestro equipo de Finanzas revisará el posible cobro duplicado. Ten a mano las fechas y los importes de ambos movimientos para facilitar la revisión. No compartas números de tarjeta ni contraseñas."},
-      {"palabras": ["reembolso", "devolución", "devolucion", "devolver"], "contenido": "Nuestro equipo de Finanzas revisará tu solicitud de reembolso. Ten a mano la fecha y el importe de la compra. No compartas números de tarjeta ni contraseñas."},
-      {"palabras": ["factura", "facturación", "facturacion"], "contenido": "Nuestro equipo de Finanzas revisará tu consulta sobre la factura. Ten a mano el período y el importe que aparecen en ella para facilitar la revisión. No compartas números de tarjeta ni contraseñas."}
-    ]
+    "contenido": "El equipo de Finanzas revisa facturas, pagos, cobros duplicados y solicitudes de reembolso. Para consultar un movimiento, indica la fecha y el importe; para una factura, indica también el período. Los posibles cobros duplicados se revisan antes de confirmar cualquier devolución. Las solicitudes de reembolso se evalúan individualmente y su presentación no garantiza la aprobación. No compartas números de tarjeta ni contraseñas."
   },
   "Ventas": {
     "herramienta": "consultar_catalogo",
-    "contenido": "Como ejemplo de demostración, el plan Básico cuesta Bs 100 al mes y el plan Plus Bs 200 al mes. Son precios ficticios, no una oferta real. Nuestro equipo de Ventas revisará tu consulta.",
-    "variantes": []
+    "contenido": "El equipo de Ventas orienta sobre planes y contratación. En esta empresa simulada el plan Básico cuesta Bs 100 al mes y el plan Plus cuesta Bs 200 al mes. Para solicitar una cotización empresarial, indica el servicio de interés y la cantidad aproximada de usuarios. La contratación y los detalles de cada plan se confirman con el equipo de Ventas."
   },
   "Marketing": {
     "herramienta": "consultar_promociones",
-    "contenido": "Como ejemplo de demostración, el cupón ficticio DEMO10 ofrece un 10 % de descuento en el plan Básico durante un mes. No es una promoción real. Nuestro equipo de Marketing revisará tu consulta.",
-    "variantes": []
+    "contenido": "El equipo de Marketing atiende consultas sobre promociones y cupones. En esta empresa simulada el cupón DEMO10 ofrece un 10 % de descuento sobre el plan Básico durante un mes. El cupón se aplica solo al plan indicado y no se acumula con otras promociones. Para reportar un problema con una promoción, indica el código y cuándo intentaste utilizarlo. No compartas datos de pago ni contraseñas."
   },
   "Logística": {
     "herramienta": "consultar_guia_envios",
-    "contenido": "Nuestro equipo de Logística revisará la consulta sobre tu envío. Ten a mano el código del pedido para facilitar la revisión. Esta demostración no consulta el estado real de los pedidos.",
-    "variantes": [
-      {"palabras": ["no llegó", "no llego", "no llega", "demora", "retraso", "tarde"], "contenido": "Nuestro equipo de Logística revisará la demora de tu pedido. Ten a mano el código del pedido para facilitar la revisión. Esta demostración no consulta el estado real de los pedidos."}
-    ]
+    "contenido": "El equipo de Logística atiende consultas sobre pedidos y entregas. Para revisar un pedido, conserva su código y comunica la fecha estimada de entrega. Si el pedido figura como entregado pero no lo recibiste, notifícalo al equipo para que lo revise. Los cambios de dirección se solicitan al equipo antes de que el pedido salga a reparto y están sujetos a confirmación. Este asistente no consulta el estado real de los pedidos."
   },
   "Atención al Cliente": {
     "herramienta": "consultar_preguntas_frecuentes",
-    "contenido": "Nuestro equipo de Atención al Cliente revisará tu consulta. Si necesitas dar seguimiento, conserva el código de ticket. Esta demostración no dispone de horarios ni canales de contacto reales.",
-    "variantes": []
+    "contenido": "El equipo de Atención al Cliente orienta sobre consultas generales y seguimiento de solicitudes. Para dar seguimiento a una consulta registrada, conserva su código de ticket. Si tienes problemas independientes, describe cada uno por separado para facilitar su atención. El equipo revisará la solicitud y la remitirá al área correspondiente cuando sea necesario. No compartas contraseñas ni datos de pago en tu consulta."
   }
 }

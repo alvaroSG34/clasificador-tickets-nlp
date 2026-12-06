@@ -17,7 +17,7 @@ flowchart TD
     L -->|Llamada a clasificar_consulta| C[Clasificador NLP del primer parcial]
     C -->|Información insuficiente| A[Solicitar más detalles]
     C -->|Fallo| E[Informar indisponibilidad]
-    C -->|Área conocida| T[Registrar ticket y volver a clasificar el texto]
+    C -->|Área conocida| T[Registrar ticket con la misma predicción]
     T -->|Área activa| N[Notificar al área]
     T -->|Fallo o sin área activa| M[Cola de revisión manual]
     N --> S[Especialista consulta su herramienta local]
@@ -28,11 +28,11 @@ flowchart TD
 Se aplican al menos dos patrones:
 
 - **Tool use:** el primer turno del modelo de lenguaje decide si solicita `clasificar_consulta`; el backend valida la solicitud y ejecuta el pipeline entrenado. Para evitar que una paráfrasis cambie la etiqueta, procesa los mensajes originales del usuario, priorizando los últimos 3.000 caracteres. El especialista también solicita una herramienta de consulta propia y recibe su resultado.
-- **Router y especialistas:** el servicio de tickets vuelve a clasificar el texto y enruta la notificación al área activa o envía el caso a revisión manual. El área asignada selecciona uno de seis especialistas, cada uno con una herramienta de consulta de datos ficticios. La orientación se guarda en el ticket y se muestra con el código. Se usa solo texto literal de la herramienta; si el modelo añade información, se muestra la guía local completa.
+- **Router y especialistas:** el servicio de tickets utiliza la predicción del agente y enruta la notificación al área activa o envía el caso a revisión manual. El área asignada selecciona uno de seis especialistas, cada uno con una herramienta de consulta de datos ficticios. La orientación se guarda en el ticket y se muestra con el código. Se usa solo texto literal de la herramienta; si el modelo añade información, se muestra la guía local completa.
 
 El [diagrama de secuencia del agente](DIAGRAMA_SECUENCIA_AGENTE.md) detalla los intercambios entre el usuario, la interfaz, el modelo de lenguaje, el clasificador y el servicio de tickets.
 
-El endpoint valida la alternancia de mensajes, limita la conversación a 12 mensajes de hasta 3.000 caracteres y aplica un límite de solicitudes por IP. Hay como máximo una llamada inicial al modelo y una solicitud de su herramienta de clasificación; el servicio de tickets vuelve a ejecutar el clasificador. El especialista dispone de hasta dos llamadas al modelo y una herramienta. En SQLite se registran ruta, herramientas, resultados, huella del modelo y errores; los tickets guardan el texto y la orientación. Si falla el especialista se conserva el ticket sin orientación. El modelo puede equivocarse incluso con alta confianza; el enrutamiento requiere revisión humana.
+El endpoint valida la alternancia de mensajes, limita la conversación a 12 mensajes de hasta 3.000 caracteres y aplica un límite de solicitudes por IP. Hay como máximo una llamada inicial al modelo y una ejecución del clasificador; su resultado se reutiliza para registrar el ticket. El especialista dispone de hasta dos llamadas al modelo y una herramienta. En SQLite se registran ruta, herramientas, resultados, huella del modelo y errores; los tickets guardan el texto y la orientación. Si falla el especialista se conserva el ticket sin orientación. El modelo puede equivocarse incluso con alta confianza; el enrutamiento requiere revisión humana.
 
 La [matriz de cinco casos](PRUEBAS_AGENTE.md) incluye entradas, resultados esperados y observados y registros exportados, con una prueba de fallo controlado. Las pruebas con el servicio real se hicieron sobre una base temporal y no prueban por sí solas la interfaz del navegador.
 

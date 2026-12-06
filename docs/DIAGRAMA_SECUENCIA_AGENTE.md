@@ -33,9 +33,7 @@ sequenceDiagram
             Agente-->>Web: Informa fallo o pide aclaración
         else Área conocida
             Agente->>BD: Guarda la traza
-            Agente->>Tickets: Registra el ticket
-            Tickets->>NLP: Vuelve a clasificar el texto
-            NLP-->>Tickets: Etiqueta o error
+            Agente->>Tickets: Registra el ticket con la predicción y huella
             alt Área activa
                 Tickets->>BD: Guarda ticket y notificación
                 Tickets-->>Agente: Código y área asignada

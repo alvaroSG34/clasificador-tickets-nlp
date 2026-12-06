@@ -31,6 +31,29 @@ def test_agent_classification_automatically_creates_ticket(client, auth):
     assert client.get('/admin/notificaciones', headers=auth).json()['items']
 
 
+def test_agent_reuses_one_prediction_for_ticket(client, auth):
+    from api.db import connect
+    message = 'No puedo ingresar a mi cuenta'
+    tool = {'type': 'tool_use', 'id': 't1', 'name': 'clasificar_consulta', 'input': {'texto': message}}
+    result = {'label': 'Soporte TI', 'probabilities': {'Soporte TI': 0.8, 'Finanzas': 0.2},
+              'requires_clarification': False, 'reason': None}
+    with patch('api.services.agent.call_llm', return_value={'content': [tool]}), \
+         patch('api.services.agent.current_model', return_value=(object(), 'huella')), \
+         patch('api.services.agent.classify', return_value=result) as agent_classify, \
+         patch('api.services.routing.classify') as ticket_classify:
+        response = client.post('/public/agent', json={'messages': [{'role': 'user', 'content': message}]}).json()
+    agent_classify.assert_called_once()
+    ticket_classify.assert_not_called()
+    ticket = latest(client, auth)
+    assert ticket['area_nombre'] == 'Soporte TI'
+    assert ticket['probabilidades'] == result['probabilities']
+    with connect() as conn:
+        row = conn.execute('SELECT modelo_sha256, etiqueta_predicha FROM tickets WHERE codigo=?', (response['codigo_ticket'],)).fetchone()
+        trace = conn.execute('SELECT modelo_sha256, especialista FROM ejecuciones_agente WHERE id=?', (response['id'],)).fetchone()
+        assert (row['modelo_sha256'], row['etiqueta_predicha']) == ('huella', 'Soporte TI')
+        assert (trace['modelo_sha256'], trace['especialista']) == ('huella', 'Soporte TI')
+
+
 def test_agent_classifies_original_user_words_not_llm_rephrasing(client, auth):
     original = 'No puedo ingresar a la plataforma'
     tool = {'type': 'tool_use', 'id': 't1', 'name': 'clasificar_consulta',

@@ -61,9 +61,13 @@ los errores, sin el texto de la consulta. Para consultar una ejecución desde `b
 ```
 
 Cuando el asistente clasifica una consulta, registra automáticamente un ticket a nombre de «Cliente web».
-El servicio de tickets vuelve a clasificar el texto y crea la notificación correspondiente; si falla
-esa segunda clasificación o el área está inactiva, el ticket va a revisión manual.
-Los especialistas consultan `api/recursos/especialistas.json`, con información ficticia de demostración.
+El servicio de tickets reutiliza la predicción del agente y crea la notificación correspondiente;
+si el área está inactiva o no supera el umbral configurado, el ticket va a revisión manual. Las
+solicitudes que crean tickets sin pasar por el agente se clasifican de forma independiente.
+Los especialistas consultan `api/recursos/especialistas.json`, con políticas de una empresa simulada
+para el proyecto educativo. Cada área tiene un contenido general; el modelo puede citar texto literal
+de la política y, si no lo hace, el sistema muestra el contenido completo. Los precios y promociones
+pertenecen únicamente a esa empresa simulada.
 La orientación se limita al texto de esa fuente y se guarda en el ticket. La tabla
 `ejecuciones_especialista` registra herramienta, resultado y error; si falla el especialista, se
 conserva el ticket sin orientación. No se envían correos.
