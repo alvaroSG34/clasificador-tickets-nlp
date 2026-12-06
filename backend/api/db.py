@@ -62,6 +62,16 @@ CREATE TABLE IF NOT EXISTS eventos_ticket (
     actor TEXT NOT NULL,
     creado_en TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS ejecuciones_agente (
+    id TEXT PRIMARY KEY,
+    creado_en TEXT NOT NULL,
+    ruta TEXT,
+    herramienta TEXT,
+    resultado TEXT,
+    especialista TEXT,
+    modelo_sha256 TEXT,
+    error TEXT
+);
 CREATE INDEX IF NOT EXISTS idx_tickets_estado ON tickets(estado);
 CREATE INDEX IF NOT EXISTS idx_tickets_area ON tickets(area_id);
 CREATE INDEX IF NOT EXISTS idx_notificaciones_area ON notificaciones(area_id, leida);

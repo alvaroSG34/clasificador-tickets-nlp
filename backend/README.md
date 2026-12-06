@@ -38,6 +38,29 @@ $env:SECRET_KEY = 'una-clave-larga'
 
 La documentación interactiva está en `http://127.0.0.1:8000/docs`.
 
+## Asistente de atención
+
+Configurar `AGENT_API_KEY` y `AGENT_BASE_URL` como variables de entorno antes de iniciar la API.
+`AGENT_BASE_URL` contiene la dirección del servicio configurado en el archivo de credenciales.
+Opcionalmente, `AGENT_MODEL` selecciona el modelo (por defecto `claude-haiku-4-5-20251001`).
+No guardar la clave en el repositorio. En PowerShell: `$env:AGENT_API_KEY = 'tu-clave'`.
+El texto de la conversación se envía al proveedor configurado; usar consultas de demostración sin datos sensibles.
+
+La ruta `POST /public/agent` recibe `messages`, una lista alternada de objetos `{role, content}`
+que empieza y termina con `user`. El modelo decide responder o solicitar la herramienta
+`clasificar_consulta`. Se limita a una herramienta por turno y dos llamadas al modelo, como máximo.
+El router selecciona uno de seis especialistas mediante la etiqueta del clasificador. Cada especialista
+utiliza instrucciones propias con el mismo modelo de lenguaje. La tabla SQLite `ejecuciones_agente`
+guarda el identificador, la ruta, la herramienta, su resultado, el especialista, la huella del modelo y
+los errores, sin el texto de la consulta. Para consultar una ejecución desde `backend`:
+
+```powershell
+..\.venv312\Scripts\python.exe -c "import sqlite3; c=sqlite3.connect('data/tickets.db'); print(*c.execute('SELECT * FROM ejecuciones_agente ORDER BY creado_en DESC LIMIT 5'), sep='\n')"
+```
+
+El asistente orienta; el formulario sigue creando los tickets. Para reproducir una demostración,
+registrar por separado entradas sintéticas, resultados observados y los identificadores de ejecución.
+
 ## Endpoints
 
 | Ruta | Acceso | Descripción |

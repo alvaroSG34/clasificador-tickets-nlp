@@ -9,6 +9,24 @@ export default function Soporte() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(null)
+  const [chat, setChat] = useState([])
+  const [chatInput, setChatInput] = useState('')
+  const [chatBusy, setChatBusy] = useState(false)
+  const [chatError, setChatError] = useState('')
+
+  async function askAgent(event) {
+    event.preventDefault()
+    const text = chatInput.trim()
+    if (!text || chatBusy) return
+    const messages = [...chat, { role: 'user', content: text }]
+    setChat(messages); setChatInput(''); setChatBusy(true); setChatError('')
+    try {
+      const result = await request('/public/agent', { method: 'POST', body: { messages } })
+      setChat([...messages, { role: 'assistant', content: result.respuesta }])
+    } catch (e) {
+      setChat(messages.slice(0, -1)); setChatInput(text); setChatError(e.message)
+    } finally { setChatBusy(false) }
+  }
 
   const set = (field) => (e) => { setForm({ ...form, [field]: e.target.value }); setError('') }
 
@@ -31,6 +49,21 @@ export default function Soporte() {
         <h1>¿En qué podemos<br/><span>ayudarte?</span></h1>
         <p>Cuéntanos tu consulta. La recibirá el equipo que corresponde y te responderá a la brevedad.</p>
       </div>
+      <section className="public-card" aria-label="Asistente de atención">
+        <h2>Asistente de atención</h2>
+        <p>Describe tu consulta para recibir orientación antes de enviar el formulario.</p>
+        <p className="muted small">Los mensajes se procesan mediante un servicio externo. No compartas contraseñas ni datos sensibles.</p>
+        <div aria-live="polite">
+          {chat.map((message, index) => <p key={index}><strong>{message.role === 'user' ? 'Tú' : 'Asistente'}:</strong> {message.content}</p>)}
+          {chatBusy && <p>El asistente está respondiendo…</p>}
+        </div>
+        <form onSubmit={askAgent}>
+          <label className="field"><span>Tu mensaje</span><textarea value={chatInput} onChange={e => setChatInput(e.target.value)} maxLength={3000} disabled={chatBusy || chat.length >= 12} /></label>
+          {chatError && <div role="alert" className="alert error">{chatError}</div>}
+          <div className="form-actions"><button className="primary-button" disabled={chatBusy || !chatInput.trim() || chat.length >= 12}>Consultar</button>
+          {chat.length > 0 && <button type="button" onClick={() => { setChat([]); setChatError('') }} disabled={chatBusy}>Nueva conversación</button>}</div>
+        </form>
+      </section>
       {done ? <div className="public-card confirm" aria-live="polite">
         <span className="confirm-icon"><Icon name="check" size={26}/></span>
         <h2>Su consulta será atendida.</h2>
