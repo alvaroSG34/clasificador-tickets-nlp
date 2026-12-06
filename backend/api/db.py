@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS tickets (
     cliente_nombre TEXT NOT NULL,
     cliente_email TEXT,
     mensaje TEXT NOT NULL,
+    orientacion TEXT,
     etiqueta_predicha TEXT,
     confianza REAL,
     probabilidades TEXT NOT NULL DEFAULT '{}',
@@ -71,6 +72,16 @@ CREATE TABLE IF NOT EXISTS ejecuciones_agente (
     especialista TEXT,
     modelo_sha256 TEXT,
     error TEXT
+);
+CREATE TABLE IF NOT EXISTS ejecuciones_especialista (
+    id INTEGER PRIMARY KEY,
+    ejecucion_id TEXT NOT NULL REFERENCES ejecuciones_agente(id),
+    ticket_id INTEGER NOT NULL REFERENCES tickets(id),
+    especialista TEXT NOT NULL,
+    herramienta TEXT,
+    resultado TEXT,
+    error TEXT,
+    creado_en TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_tickets_estado ON tickets(estado);
 CREATE INDEX IF NOT EXISTS idx_tickets_area ON tickets(area_id);
@@ -125,6 +136,8 @@ def init_db(path: Path | None = None) -> None:
     conn = connect(path)
     try:
         conn.executescript(SCHEMA)
+        if 'orientacion' not in {row['name'] for row in conn.execute('PRAGMA table_info(tickets)')}:
+            conn.execute('ALTER TABLE tickets ADD COLUMN orientacion TEXT')
         if conn.execute('SELECT COUNT(*) FROM areas').fetchone()[0] == 0:
             stamp = now()
             for name, description, label in SEED_AREAS:

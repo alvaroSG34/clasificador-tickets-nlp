@@ -47,6 +47,7 @@ function TicketDetail({ id, areas, onClose, onChanged }) {
       {t.cliente_email && <div className="kv"><span>Correo</span><span>{t.cliente_email}</span></div>}
       <div className="kv"><span>Recibido</span><span>{dateTime(t.creado_en)}</span></div>
       <blockquote className="ticket-message">{t.mensaje}</blockquote>
+      {t.orientacion && <><h4>Orientación del asistente</h4><p>{t.orientacion}</p></>}
       {t.requiere_revision && <div className="alert warning">Requiere revisión manual: {t.motivo_revision || 'sin motivo registrado'}.</div>}
 
       <h4>Sugerencia del modelo</h4>

@@ -1,0 +1,40 @@
+{
+  "Soporte TI": {
+    "herramienta": "consultar_guia_acceso",
+    "contenido": "Nuestro equipo revisará el problema técnico que nos describes. Puedes intentar acceder desde otro navegador y comprobar tu conexión. No compartas tu contraseña.",
+    "variantes": [
+      {"palabras": ["contraseña", "clave", "password"], "contenido": "Nuestro equipo revisará tu problema de acceso. Si olvidaste tu contraseña, utiliza la opción de recuperación de la plataforma. No compartas tu contraseña con nadie."}
+    ]
+  },
+  "Finanzas": {
+    "herramienta": "consultar_guia_facturacion",
+    "contenido": "Nuestro equipo de Finanzas revisará tu consulta. Ten a mano la fecha y el importe relacionados con el movimiento para facilitar la revisión. No envíes números de tarjeta.",
+    "variantes": [
+      {"palabras": ["dos veces", "doble", "duplicado", "duplicaron"], "contenido": "Nuestro equipo de Finanzas revisará el posible cobro duplicado. Ten a mano las fechas y los importes de ambos movimientos para facilitar la revisión. No compartas números de tarjeta ni contraseñas."},
+      {"palabras": ["reembolso", "devolución", "devolucion", "devolver"], "contenido": "Nuestro equipo de Finanzas revisará tu solicitud de reembolso. Ten a mano la fecha y el importe de la compra. No compartas números de tarjeta ni contraseñas."},
+      {"palabras": ["factura", "facturación", "facturacion"], "contenido": "Nuestro equipo de Finanzas revisará tu consulta sobre la factura. Ten a mano el período y el importe que aparecen en ella para facilitar la revisión. No compartas números de tarjeta ni contraseñas."}
+    ]
+  },
+  "Ventas": {
+    "herramienta": "consultar_catalogo",
+    "contenido": "Como ejemplo de demostración, el plan Básico cuesta Bs 100 al mes y el plan Plus Bs 200 al mes. Son precios ficticios, no una oferta real. Nuestro equipo de Ventas revisará tu consulta.",
+    "variantes": []
+  },
+  "Marketing": {
+    "herramienta": "consultar_promociones",
+    "contenido": "Como ejemplo de demostración, el cupón ficticio DEMO10 ofrece un 10 % de descuento en el plan Básico durante un mes. No es una promoción real. Nuestro equipo de Marketing revisará tu consulta.",
+    "variantes": []
+  },
+  "Logística": {
+    "herramienta": "consultar_guia_envios",
+    "contenido": "Nuestro equipo de Logística revisará la consulta sobre tu envío. Ten a mano el código del pedido para facilitar la revisión. Esta demostración no consulta el estado real de los pedidos.",
+    "variantes": [
+      {"palabras": ["no llegó", "no llego", "no llega", "demora", "retraso", "tarde"], "contenido": "Nuestro equipo de Logística revisará la demora de tu pedido. Ten a mano el código del pedido para facilitar la revisión. Esta demostración no consulta el estado real de los pedidos."}
+    ]
+  },
+  "Atención al Cliente": {
+    "herramienta": "consultar_preguntas_frecuentes",
+    "contenido": "Nuestro equipo de Atención al Cliente revisará tu consulta. Si necesitas dar seguimiento, conserva el código de ticket. Esta demostración no dispone de horarios ni canales de contacto reales.",
+    "variantes": []
+  }
+}

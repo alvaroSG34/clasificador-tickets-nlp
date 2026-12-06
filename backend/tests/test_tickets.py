@@ -1,4 +1,5 @@
 import pytest
+from unittest.mock import patch
 
 from api.config import settings
 
@@ -14,6 +15,113 @@ def area_id(client, auth, nombre):
 def latest(client, auth):
     item = client.get('/admin/tickets', headers=auth).json()['items'][0]
     return client.get(f"/admin/tickets/{item['id']}", headers=auth).json()
+
+
+def test_agent_classification_automatically_creates_ticket(client, auth):
+    message = 'No puedo iniciar sesión en mi cuenta, aparece error 500.'
+    tool = {'type': 'tool_use', 'id': 't1', 'name': 'clasificar_consulta', 'input': {'texto': message}}
+    answer = {'content': [{'type': 'text', 'text': 'Área sugerida: Soporte TI.'}]}
+    with patch('api.services.agent.call_llm', side_effect=[{'content': [tool]}, answer]):
+        response = client.post('/public/agent', json={'messages': [{'role': 'user', 'content': message}]})
+    assert response.status_code == 200
+    ticket = latest(client, auth)
+    assert ticket['codigo'] == response.json()['codigo_ticket']
+    assert ticket['mensaje'] == message
+    assert ticket['area_nombre'] == 'Soporte TI'
+    assert client.get('/admin/notificaciones', headers=auth).json()['items']
+
+
+def test_agent_classifies_original_user_words_not_llm_rephrasing(client, auth):
+    original = 'No puedo ingresar a la plataforma'
+    tool = {'type': 'tool_use', 'id': 't1', 'name': 'clasificar_consulta',
+            'input': {'texto': 'El cliente no puede ingresar a la plataforma'}}
+    answer = {'content': [{'type': 'text', 'text': 'Consulta clasificada.'}]}
+    messages = [{'role': 'user', 'content': 'Hola'},
+                {'role': 'assistant', 'content': '¿En qué puedo ayudarte?'},
+                {'role': 'user', 'content': original}]
+    with patch('api.services.agent.call_llm', side_effect=[{'content': [tool]}, answer]):
+        response = client.post('/public/agent', json={'messages': messages})
+    assert response.status_code == 200
+    ticket = latest(client, auth)
+    assert ticket['mensaje'] == 'Hola\n' + original
+    assert ticket['area_nombre'] == 'Soporte TI'
+
+
+def test_registered_ticket_ends_without_followup_questions(client, auth):
+    message = 'No puedo ingresar a la plataforma'
+    tool = {'type': 'tool_use', 'id': 't1', 'name': 'clasificar_consulta', 'input': {'texto': message}}
+    answer = {'content': [{'type': 'text', 'text': '¿Qué navegador usas?'}]}
+    with patch('api.services.agent.call_llm', side_effect=[{'content': [tool]}, answer]):
+        response = client.post('/public/agent', json={'messages': [{'role': 'user', 'content': message}]}).json()
+    assert response['codigo_ticket'] in response['respuesta']
+    assert 'Soporte TI' in response['respuesta']
+    assert '¿' not in response['respuesta']
+    assert 'navegador' not in response['respuesta']
+
+
+def test_agent_direct_answer_does_not_create_ticket(client, auth):
+    with patch('api.services.agent.call_llm', return_value={'content': [{'type': 'text', 'text': '¿Qué necesitas?'}]}):
+        response = client.post('/public/agent', json={'messages': [{'role': 'user', 'content': 'Hola'}]})
+    assert 'codigo_ticket' not in response.json()
+    assert client.get('/admin/tickets', headers=auth).json()['total'] == 0
+
+
+def test_specialist_orientation_is_saved_and_visible(client, auth):
+    message = 'No puedo ingresar a la plataforma'
+    classify_tool = {'type': 'tool_use', 'id': 'c1', 'name': 'clasificar_consulta', 'input': {'texto': message}}
+    specialist_tool = {'type': 'tool_use', 'id': 's1', 'name': 'consultar_guia_acceso', 'input': {'consulta': message}}
+    llm_responses = [{'content': [classify_tool]}, {'content': [specialist_tool]},
+                     {'content': [{'type': 'text', 'text': 'No compartas tu contraseña.'}]}]
+    with patch('api.services.agent.call_llm', side_effect=llm_responses):
+        response = client.post('/public/agent', json={'messages': [{'role': 'user', 'content': message}]}).json()
+    ticket = latest(client, auth)
+    assert response['orientacion'] == ticket['orientacion']
+    assert response['orientacion'] in response['respuesta']
+    assert 'ficticia' in ticket['orientacion']
+    from api.db import connect
+    with connect() as conn:
+        trace = conn.execute('SELECT * FROM ejecuciones_especialista WHERE ejecucion_id=?', (response['id'],)).fetchone()
+        assert trace['ticket_id'] == ticket['id'] and trace['herramienta'] == 'consultar_guia_acceso'
+        assert trace['resultado'] and trace['error'] is None
+
+
+def test_specialist_failure_keeps_ticket_and_notification(client, auth):
+    message = 'No puedo ingresar a la plataforma'
+    classify_tool = {'type': 'tool_use', 'id': 'c1', 'name': 'clasificar_consulta', 'input': {'texto': message}}
+    with patch('api.services.agent.call_llm', side_effect=[{'content': [classify_tool]}, RuntimeError('fallo')]):
+        response = client.post('/public/agent', json={'messages': [{'role': 'user', 'content': message}]}).json()
+    ticket = latest(client, auth)
+    assert response['codigo_ticket'] == ticket['codigo'] and 'orientacion' not in response
+    assert ticket['orientacion'] is None
+    assert client.get('/admin/tickets', headers=auth).json()['total'] == 1
+    assert len(client.get('/admin/notificaciones', headers=auth).json()['items']) == 1
+    from api.db import connect
+    with connect() as conn:
+        assert conn.execute('SELECT error FROM ejecuciones_especialista WHERE ejecucion_id=?', (response['id'],)).fetchone()['error'] == 'RuntimeError'
+
+
+def test_manual_review_does_not_run_specialist(client, auth, monkeypatch):
+    monkeypatch.setattr(settings, 'review_threshold', 0.999999)
+    message = 'No puedo ingresar a la plataforma'
+    tool = {'type': 'tool_use', 'id': 'c1', 'name': 'clasificar_consulta', 'input': {'texto': message}}
+    with patch('api.services.agent.call_llm', return_value={'content': [tool]}) as llm:
+        response = client.post('/public/agent', json={'messages': [{'role': 'user', 'content': message}]}).json()
+    assert response['codigo_ticket'] and 'orientacion' not in response
+    assert latest(client, auth)['estado'] == 'revision_manual'
+    assert llm.call_count == 1
+
+
+def test_existing_database_gets_orientation_column(tmp_path):
+    from api.db import connect, init_db
+    path = tmp_path / 'old.db'
+    init_db(path)
+    with connect(path) as conn:
+        conn.execute('ALTER TABLE tickets DROP COLUMN orientacion')
+        conn.execute("INSERT INTO tickets (codigo, cliente_nombre, mensaje, estado, creado_en, actualizado_en) VALUES ('ANT-1', 'Cliente', 'Consulta', 'nuevo', 'fecha', 'fecha')")
+        conn.commit()
+    init_db(path)
+    with connect(path) as conn:
+        assert conn.execute('SELECT orientacion FROM tickets WHERE codigo=?', ('ANT-1',)).fetchone()['orientacion'] is None
 
 
 def test_public_ticket_is_routed_and_area_notified_without_revealing_label(client, auth):
