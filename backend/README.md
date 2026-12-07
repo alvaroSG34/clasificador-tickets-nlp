@@ -12,6 +12,12 @@ El backend, el frontend y el proyecto NLP están integrados en este repositorio.
 
 Usar el entorno `../.venv312` del proyecto NLP (Python 3.12, dependencias y modelo `es_core_news_sm`; ver el README principal). El modelo por defecto es `../artifacts/comparison_customers_v4_lr/`, que contiene el finalista de Regresión Logística y sus informes. Los artefactos son locales y deben obtenerse o generarse por separado. Instalar también las dependencias del backend con `../.venv312/bin/python -m pip install -r requirements.txt` (en Windows: `..\.venv312\Scripts\python.exe -m pip install -r requirements.txt`).
 
+Si se recibió el paquete `modelo_rl` en la raíz del proyecto, copiar su carpeta
+`modelo_rl/artifacts/comparison_customers_v4_lr/` a `artifacts/comparison_customers_v4_lr/`.
+El SHA-256 esperado de `pipeline.joblib` es
+`21ea2065de3173056d067b90e8126b997529f62f95219f10843182ef96f31746`. Los artefactos no se
+incluyen en Git, por lo que deben estar disponibles también en el entorno de la defensa.
+
 Desde esta carpeta:
 
 ```bash

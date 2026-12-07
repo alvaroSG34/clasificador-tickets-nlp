@@ -1,5 +1,25 @@
 # Pruebas y evidencias del agente
 
+## Ejecución actual con Regresión Logística v4
+
+Se ejecutaron los cinco casos con el proveedor de lenguaje configurado, el pipeline v4 con SHA-256
+`21ea2065de3173056d067b90e8126b997529f62f95219f10843182ef96f31746` y una base temporal.
+Las respuestas y trazas están en [EVIDENCIA_AGENTE_PREDICCION_UNICA_V4.json](EVIDENCIA_AGENTE_PREDICCION_UNICA_V4.json).
+El caso de fallo sustituye la carga del clasificador por una excepción controlada.
+
+| Caso | Resultado esperado y observado | Identificador |
+|---|---|---|
+| Consulta de acceso | Ticket y especialista de Soporte TI. | `dfebb76f32a84b4eb4a87588478b32de` |
+| Factura y cobro duplicado | Ticket y especialista de Finanzas. | `593910cbb9da43c19c080ffb90000112` |
+| Solicitud incompleta | Pide detalles sin crear ticket. | `dad845c4a2074a9a875e2530a5ac531d` |
+| Fuera de alcance | Informa que no puede atenderla. | `526dffdd69f94ab9adc539b3c4a31778` |
+| Fallo del clasificador | Informa indisponibilidad sin crear ticket. | `efa4ada7ce8a4caf8fe40f667bb62632` |
+
+También se verificó el flujo en Chromium sin interfaz gráfica, con v4 y otra base SQLite temporal:
+la consulta de acceso mostró Soporte TI, orientación y código; el ticket y su notificación aparecieron
+en el panel. Las consultas incompleta y fuera de alcance no crearon tickets. La base contenía un solo
+ticket al terminar. Esta comprobación es independiente del JSON anterior.
+
 ## Ejecución con predicción única
 
 Se repitieron los cinco casos con el modelo v3 (Naive Bayes) y las políticas generales actuales en una base temporal.

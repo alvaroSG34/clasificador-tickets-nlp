@@ -1,0 +1,130 @@
+[
+  {
+    "caso": "acceso",
+    "entrada": "No puedo iniciar sesión en mi cuenta: la página muestra error 500.",
+    "respuesta": {
+      "respuesta": "Tu consulta fue registrada. Área asignada: Soporte TI. Tu código de seguimiento es TK-2026-000001.\nInformación ficticia de demostración: El equipo de Soporte TI atiende problemas de acceso y funcionamiento de la plataforma. Si olvidaste tu contraseña, utiliza la opción de recuperación de la plataforma. Para reportar un error, indica el mensaje que aparece y el momento aproximado en que ocurrió. Puedes probar desde otro navegador y comprobar tu conexión. Nunca compartas tu contraseña.",
+      "id": "dfebb76f32a84b4eb4a87588478b32de",
+      "codigo_ticket": "TK-2026-000001",
+      "orientacion": "Información ficticia de demostración: El equipo de Soporte TI atiende problemas de acceso y funcionamiento de la plataforma. Si olvidaste tu contraseña, utiliza la opción de recuperación de la plataforma. Para reportar un error, indica el mensaje que aparece y el momento aproximado en que ocurrió. Puedes probar desde otro navegador y comprobar tu conexión. Nunca compartas tu contraseña."
+    },
+    "registro": {
+      "id": "dfebb76f32a84b4eb4a87588478b32de",
+      "creado_en": "2026-12-07T00:59:30+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": "{\"area\": \"Soporte TI\", \"requiere_aclaracion\": false, \"motivo\": null}",
+      "especialista": "Soporte TI",
+      "modelo_sha256": "21ea2065de3173056d067b90e8126b997529f62f95219f10843182ef96f31746",
+      "error": null
+    },
+    "especialista": {
+      "especialista": "Soporte TI",
+      "herramienta": "consultar_guia_acceso",
+      "resultado": "El equipo de Soporte TI atiende problemas de acceso y funcionamiento de la plataforma. Si olvidaste tu contraseña, utiliza la opción de recuperación de la plataforma. Para reportar un error, indica el mensaje que aparece y el momento aproximado en que ocurrió. Puedes probar desde otro navegador y comprobar tu conexión. Nunca compartas tu contraseña.",
+      "error": null
+    },
+    "ticket": {
+      "codigo": "TK-2026-000001",
+      "etiqueta_predicha": "Soporte TI",
+      "estado": "nuevo",
+      "requiere_revision": 0,
+      "orientacion": "Información ficticia de demostración: El equipo de Soporte TI atiende problemas de acceso y funcionamiento de la plataforma. Si olvidaste tu contraseña, utiliza la opción de recuperación de la plataforma. Para reportar un error, indica el mensaje que aparece y el momento aproximado en que ocurrió. Puedes probar desde otro navegador y comprobar tu conexión. Nunca compartas tu contraseña.",
+      "notificaciones": 1
+    }
+  },
+  {
+    "caso": "factura",
+    "entrada": "No me llegó la factura de octubre y me cobraron dos veces.",
+    "respuesta": {
+      "respuesta": "Tu consulta fue registrada. Área asignada: Finanzas. Tu código de seguimiento es TK-2026-000002.\nInformación ficticia de demostración: El equipo de Finanzas revisa facturas, pagos, cobros duplicados y solicitudes de reembolso. Para consultar un movimiento, indica la fecha y el importe; para una factura, indica también el período. Los posibles cobros duplicados se revisan antes de confirmar cualquier devolución. Las solicitudes de reembolso se evalúan individualmente y su presentación no garantiza la aprobación. No compartas números de tarjeta ni contraseñas.",
+      "id": "593910cbb9da43c19c080ffb90000112",
+      "codigo_ticket": "TK-2026-000002",
+      "orientacion": "Información ficticia de demostración: El equipo de Finanzas revisa facturas, pagos, cobros duplicados y solicitudes de reembolso. Para consultar un movimiento, indica la fecha y el importe; para una factura, indica también el período. Los posibles cobros duplicados se revisan antes de confirmar cualquier devolución. Las solicitudes de reembolso se evalúan individualmente y su presentación no garantiza la aprobación. No compartas números de tarjeta ni contraseñas."
+    },
+    "registro": {
+      "id": "593910cbb9da43c19c080ffb90000112",
+      "creado_en": "2026-12-07T00:59:35+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": "{\"area\": \"Finanzas\", \"requiere_aclaracion\": false, \"motivo\": null}",
+      "especialista": "Finanzas",
+      "modelo_sha256": "21ea2065de3173056d067b90e8126b997529f62f95219f10843182ef96f31746",
+      "error": null
+    },
+    "especialista": {
+      "especialista": "Finanzas",
+      "herramienta": "consultar_guia_facturacion",
+      "resultado": "El equipo de Finanzas revisa facturas, pagos, cobros duplicados y solicitudes de reembolso. Para consultar un movimiento, indica la fecha y el importe; para una factura, indica también el período. Los posibles cobros duplicados se revisan antes de confirmar cualquier devolución. Las solicitudes de reembolso se evalúan individualmente y su presentación no garantiza la aprobación. No compartas números de tarjeta ni contraseñas.",
+      "error": null
+    },
+    "ticket": {
+      "codigo": "TK-2026-000002",
+      "etiqueta_predicha": "Finanzas",
+      "estado": "nuevo",
+      "requiere_revision": 0,
+      "orientacion": "Información ficticia de demostración: El equipo de Finanzas revisa facturas, pagos, cobros duplicados y solicitudes de reembolso. Para consultar un movimiento, indica la fecha y el importe; para una factura, indica también el período. Los posibles cobros duplicados se revisan antes de confirmar cualquier devolución. Las solicitudes de reembolso se evalúan individualmente y su presentación no garantiza la aprobación. No compartas números de tarjeta ni contraseñas.",
+      "notificaciones": 1
+    }
+  },
+  {
+    "caso": "incompleta",
+    "entrada": "Necesito ayuda",
+    "respuesta": {
+      "respuesta": "¡Hola! Claro, estoy aquí para ayudarte. \n\n¿Cuál es tu consulta? Puedo asistirte con temas relacionados a:\n\n- **Cuentas** (acceso, contraseñas, perfil)\n- **Facturas** (historial, descargas, problemas)\n- **Compras** (pedidos, devoluciones, cambios)\n- **Promociones** (códigos, ofertas activas)\n- **Envíos** (seguimiento, entrega, direcciones)\n- **Contacto** (ubicaciones, teléfono, horarios)\n\n¿Qué necesitas?",
+      "id": "dad845c4a2074a9a875e2530a5ac531d"
+    },
+    "registro": {
+      "id": "dad845c4a2074a9a875e2530a5ac531d",
+      "creado_en": "2026-12-07T00:59:42+00:00",
+      "ruta": "respuesta_directa",
+      "herramienta": null,
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": null
+    },
+    "especialista": null,
+    "ticket": null
+  },
+  {
+    "caso": "fuera_de_alcance",
+    "entrada": "Dime quién ganó el mundial de fútbol.",
+    "respuesta": {
+      "respuesta": "Esa consulta está fuera de mi alcance. Soy un asistente de atención al cliente especializado en consultas sobre cuentas, facturas, compras, promociones, envíos y contacto de la empresa.\n\nSi tienes alguna pregunta sobre tus pedidos, facturas, promociones activas o envíos, estoy aquí para ayudarte.",
+      "id": "526dffdd69f94ab9adc539b3c4a31778"
+    },
+    "registro": {
+      "id": "526dffdd69f94ab9adc539b3c4a31778",
+      "creado_en": "2026-12-07T00:59:44+00:00",
+      "ruta": "respuesta_directa",
+      "herramienta": null,
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": null
+    },
+    "especialista": null,
+    "ticket": null
+  },
+  {
+    "caso": "fallo_clasificador",
+    "entrada": "No puedo iniciar sesión en mi cuenta: la página muestra error 500.",
+    "respuesta": {
+      "respuesta": "El clasificador no está disponible ahora. Inténtalo de nuevo más tarde.",
+      "id": "efa4ada7ce8a4caf8fe40f667bb62632"
+    },
+    "registro": {
+      "id": "efa4ada7ce8a4caf8fe40f667bb62632",
+      "creado_en": "2026-12-07T00:59:45+00:00",
+      "ruta": "clasificacion",
+      "herramienta": "clasificar_consulta",
+      "resultado": null,
+      "especialista": null,
+      "modelo_sha256": null,
+      "error": "clasificador_no_disponible"
+    },
+    "especialista": null,
+    "ticket": null
+  }
+]
