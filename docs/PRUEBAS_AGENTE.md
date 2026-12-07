@@ -2,18 +2,20 @@
 
 ## Ejecución con predicción única
 
-Se repitieron los cinco casos con el modelo v4 y las políticas generales actuales en una base temporal.
+Se repitieron los cinco casos con el modelo v3 (Naive Bayes) y las políticas generales actuales en una base temporal.
+Se utilizó v3 porque el artefacto v4 no estaba disponible en este entorno; la huella SHA-256 del
+pipeline utilizado fue `4a26287bd5c8ea120bfce92264c22cebc838acc3a5df514a3fc60fac066f7bec`.
 Las respuestas y trazas se conservaron en [EVIDENCIA_AGENTE_PREDICCION_UNICA.json](EVIDENCIA_AGENTE_PREDICCION_UNICA.json).
 El fallo del clasificador se provocó mediante una excepción controlada. Esta ejecución prueba el
 servicio del agente y no sustituye una prueba del navegador.
 
 | Caso | Resultado esperado y observado | Identificador |
 |---|---|---|
-| Consulta de acceso | Ticket y especialista de Soporte TI. | `edb65272d2074986baf1828368f49161` |
-| Factura y cobro duplicado | Ticket y especialista de Finanzas. | `535fd6c46a5a423ea9fc5df02c957bda` |
-| Solicitud incompleta | Pide detalles sin crear ticket. | `ba2eee7a19f0401d857239f0a8cb1b5e` |
-| Fuera de alcance | Informa que no puede atenderla. | `e22f6f8fbcbc461f95c9efdfbe4ee789` |
-| Fallo del clasificador | Informa indisponibilidad sin crear ticket. | `ade8c31f96004f3face88e562dc51745` |
+| Consulta de acceso | Ticket y especialista de Soporte TI. | `62fde009c0f345899b7297ddddda7cdd` |
+| Factura y cobro duplicado | Ticket y especialista de Finanzas. | `d434128a0c50413e941679c9b7cb2ead` |
+| Solicitud incompleta | Pide detalles sin crear ticket. | `c20d89704e8e406a8372e7f54309accc` |
+| Fuera de alcance | Informa que no puede atenderla. | `348766680dd64a549a9a04017c782cad` |
+| Fallo del clasificador | Informa indisponibilidad sin crear ticket. | `38b336ca957147889e0bf25d707c6db4` |
 
 Las ejecuciones siguientes son históricas y anteriores a la reutilización de la predicción y a la
 actualización de las políticas generales de los especialistas.
