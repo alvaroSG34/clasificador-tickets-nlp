@@ -1,6 +1,15 @@
 import React, { useState } from 'react'
 import { request } from '../../api.js'
 
+function displayMessage(message) {
+  if (message.role !== 'assistant') return message.content
+  return message.content
+    .replace(/(Tu consulta fue registrada\.)\s+(Área asignada:)/, '$1\n$2')
+    .replace(/(Área asignada: [^.]+\.)\s+(Tu código de seguimiento es )/, '$1\n$2')
+    .replace(/(Tu consulta fue registrada\.)\s+(Tu código de seguimiento es )/, '$1\n$2')
+    .replace(/\n(Información ficticia de demostración:)/, '\n\n$1')
+}
+
 export default function Soporte() {
   const [chat, setChat] = useState([])
   const [chatInput, setChatInput] = useState('')
@@ -39,9 +48,12 @@ export default function Soporte() {
         <h2>Asistente de atención</h2>
         <p>Describe tu consulta. Cuando el asistente pueda clasificarla, se registrará automáticamente.</p>
         <p className="muted small">Los mensajes se procesan mediante un servicio externo. No compartas contraseñas ni datos sensibles.</p>
-        <div aria-live="polite">
-          {chat.map((message, index) => <p key={index}><strong>{message.role === 'user' ? 'Tú' : 'Asistente'}:</strong> {message.content}</p>)}
-          {chatBusy && <p>Procesando tu solicitud…</p>}
+        <div className="chat-messages" aria-live="polite">
+          {chat.map((message, index) => <div className={`chat-message chat-message--${message.role}`} key={index}>
+            <strong className="chat-message-label">{message.role === 'user' ? 'Tú' : 'Asistente'}</strong>
+            <p>{displayMessage(message)}</p>
+          </div>)}
+          {chatBusy && <p className="chat-status">Procesando tu solicitud…</p>}
         </div>
         {!ticketCode && <form onSubmit={askAgent}>
           <label className="field"><span>Tu mensaje</span><textarea value={chatInput} onChange={e => setChatInput(e.target.value)} maxLength={3000} disabled={chatBusy || chat.length >= 12} /></label>

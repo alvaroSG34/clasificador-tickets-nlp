@@ -271,6 +271,13 @@ input:focus-visible, select:focus-visible { outline: 3px solid #a797ec; outline-
 .public-intro h1 span { color: #7563ca }
 .public-intro p { font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 400px }
 .public-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; box-shadow: 0 10px 30px #37304e0d; display: grid; gap: 16px }
+.chat-messages { display: grid; gap: 16px }
+.chat-messages:empty { display: none }
+.chat-message { padding: 12px 14px; border-radius: 10px; background: #f8f7fb; overflow-wrap: anywhere }
+.chat-message--user { background: #f2effa }
+.chat-message-label { display: block; margin-bottom: 5px; color: #6d5eb0; font-size: 12px }
+.chat-message p { margin: 0; line-height: 1.6; white-space: pre-line }
+.chat-status { margin: 0; color: #817b8b; font-size: 13px }
 .public-card .form-actions { margin-top: 4px }
 .public-card.confirm { justify-items: center; text-align: center; padding: 40px 28px }
 .confirm h2 { font: 800 24px Manrope, sans-serif; margin: 4px 0 0; letter-spacing: -.6px }
